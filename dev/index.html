@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MyApp — dev harness</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="../dist/myapp.css">
+<link rel="stylesheet" href="host.css">
+</head>
+<body>
+  <!-- A stand-in for Ag-Op Center: its app bar on top, the app's box below. -->
+  <header class="h-bar">
+    <b>Ag-Op Center</b><span class="h-dim">dev harness</span>
+    <span class="h-grow"></span>
+    <label><input type="checkbox" id="h-phone"> Phone width</label>
+    <button id="h-remount">Remount</button>
+    <button id="h-unmount">Unmount</button>
+  </header>
+  <main class="h-stage"><div id="app-box" class="h-box"></div></main>
+  <div id="h-toast" class="h-toast" hidden></div>
+  <pre id="h-log" class="h-log"></pre>
+  <script src="sample-data.js"></script>
+  <script src="../dist/myapp.js"></script>
+  <script src="host.js"></script>
+</body>
+</html>

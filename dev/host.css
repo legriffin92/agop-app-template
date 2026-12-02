@@ -1,0 +1,11 @@
+/* Harness only — this file never ships. */
+html,body{margin:0;height:100%;font:14px/1.4 Inter,system-ui,sans-serif;background:#e9eeec}
+body{display:flex;flex-direction:column}
+.h-bar{display:flex;align-items:center;gap:10px;padding:8px 14px;background:#15302a;color:#fff}
+.h-bar button{height:32px;border-radius:8px;border:0;padding:0 12px;font:inherit;cursor:pointer}
+.h-dim{opacity:.6}.h-grow{flex:1}
+.h-stage{flex:1;min-height:0;display:flex;justify-content:center;padding:12px}
+.h-box{flex:1;min-height:0;max-width:100%;border-radius:14px;overflow:hidden;box-shadow:0 6px 24px rgba(0,0,0,.15);background:#fff}
+.h-box.phone{flex:0 0 390px}
+.h-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#15302a;color:#fff;padding:10px 16px;border-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.h-log{margin:0;max-height:120px;overflow:auto;background:#0f1f1b;color:#b7e4c7;font-size:12px;padding:8px 14px}

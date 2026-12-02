@@ -1,0 +1,46 @@
+/*! MyApp v0.1 | every rule is scoped under .mya */
+/* Every rule is under .mya — nothing on :root, html, body or bare elements. Variables live on .mya.
+   Colors and type follow Ag-Op Center (docs/design.md): light theme, Inter, solid colors, rounded cards. */
+.mya{
+  --mya-g:#2f9e57; --mya-g-d:#1f7a43; --mya-b:#1f6fb8;
+  --mya-ink:#15302a; --mya-ink-2:#465a56; --mya-muted:#7a8a87;
+  --mya-line:#dde6e3; --mya-bg:#f3f7f5; --mya-card:#ffffff; --mya-danger:#c8423a;
+  --mya-r:16px; --mya-r-sm:10px;
+  --mya-sh:0 1px 2px rgba(16,40,32,.06),0 6px 18px rgba(16,40,32,.07);
+  height:100%;display:flex;flex-direction:column;min-height:0;
+  background:var(--mya-bg);color:var(--mya-ink);
+  font:14px/1.45 Inter,system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased;
+}
+.mya *,.mya *::before,.mya *::after{box-sizing:border-box}
+.mya-wait{margin:auto;color:var(--mya-muted)}
+
+.mya-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 14px;border-bottom:1px solid var(--mya-line);background:var(--mya-card)}
+.mya-title{display:flex;align-items:baseline;gap:8px;font-size:16px}
+.mya-ver{font-size:11px;color:var(--mya-muted)}
+.mya-pick{display:flex;align-items:center;gap:8px;margin-left:auto;font-size:13px;color:var(--mya-ink-2);min-width:0}
+.mya-pick .mya-inp{min-width:220px;max-width:100%}
+
+.mya-body{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 340px}
+.mya-map{min-height:240px;background:#dfe7e4}
+.mya-panel{overflow:auto;padding:14px;display:flex;flex-direction:column;gap:12px;border-left:1px solid var(--mya-line)}
+.mya-card{background:var(--mya-card);border:1px solid var(--mya-line);border-radius:var(--mya-r);box-shadow:var(--mya-sh);padding:14px}
+.mya-card h3{margin:0 0 4px;font-size:16px}
+.mya-muted{color:var(--mya-muted);font-size:13px}
+.mya-note{margin:0;font-size:12px}
+.mya-f{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600;color:var(--mya-ink-2)}
+.mya-out{margin:12px 0;font-size:18px;font-weight:700}
+
+.mya-inp{height:40px;padding:0 12px;border:1px solid var(--mya-line);border-radius:var(--mya-r-sm);background:#fff;color:var(--mya-ink);font:inherit;font-size:16px}
+.mya-inp:focus{outline:2px solid var(--mya-b);outline-offset:-1px}
+.mya-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:0 16px;border:1px solid var(--mya-line);border-radius:var(--mya-r-sm);background:#fff;color:var(--mya-ink);font:inherit;font-weight:600;cursor:pointer}
+.mya-btn.pri{background:var(--mya-g);border-color:var(--mya-g);color:#fff;width:100%}
+.mya-btn.pri:hover{background:var(--mya-g-d)}
+.mya-btn.ghost{border-color:transparent;background:transparent}
+.mya-btn:disabled{opacity:.5;cursor:default}
+
+/* phones and narrow tablets: map on top, panel below */
+@media (max-width:760px){
+  .mya-body{grid-template-columns:1fr;grid-template-rows:minmax(220px,45%) auto;overflow:auto}
+  .mya-panel{border-left:0;border-top:1px solid var(--mya-line);overflow:visible}
+  .mya-pick{margin-left:0;width:100%}.mya-pick .mya-inp{flex:1;min-width:0}
+}
